@@ -1,0 +1,8 @@
+{
+    "ensemble_name": "Lasso_Huber",
+    "weights": {
+        "Lasso": 0.5,
+        "HuberRegressor": 0.5
+    },
+    "r2_mean": 0.8673739038132384
+}

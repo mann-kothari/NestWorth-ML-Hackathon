@@ -1,0 +1,22 @@
+{
+    "Ridge": {
+        "model__alpha": 50.0
+    },
+    "Lasso": {
+        "model__alpha": 0.1
+    },
+    "ElasticNet": {
+        "model__alpha": 0.05,
+        "model__l1_ratio": 0.9
+    },
+    "HuberRegressor": {
+        "model__alpha": 1.0,
+        "model__epsilon": 1.75
+    },
+    "BayesianRidge": {
+        "model__alpha_1": 1e-06,
+        "model__alpha_2": 0.0001,
+        "model__lambda_1": 0.0001,
+        "model__lambda_2": 1e-06
+    }
+}
