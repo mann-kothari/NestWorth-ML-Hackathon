@@ -52,3 +52,4 @@ submissions/*
 # Local competition data
 data/raw/nestworth_test.csv
 data/raw/nestworth_sample_submission.csv
+!submissions/nestworth_final_submission.csv
