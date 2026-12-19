@@ -6,9 +6,9 @@
 RANDOM_STATE = 42
 
 # Dataset paths
-TRAIN_PATH = "data/raw/train.csv"
-TEST_PATH = "data/raw/test.csv"
-SAMPLE_SUBMISSION_PATH = "data/raw/sample_submission.csv"
+TRAIN_PATH = "data/raw/nestworth_train.csv"
+TEST_PATH = "data/raw/nestworth_test.csv"
+SAMPLE_SUBMISSION_PATH = "data/raw/nestworth_sample_submission.csv"
 
 # Target columns
 REGRESSION_TARGET = "price_lakh"

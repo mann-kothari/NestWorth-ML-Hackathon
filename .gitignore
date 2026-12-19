@@ -48,3 +48,7 @@ submissions/*
 !submissions/.gitkeep
 
 .venv-dl/
+
+# Local competition data
+data/raw/nestworth_test.csv
+data/raw/nestworth_sample_submission.csv
