@@ -1,0 +1,16 @@
+{
+    "Lasso": {
+        "model__alpha": 0.15
+    },
+    "Ridge": {
+        "model__alpha": 100
+    },
+    "ElasticNet": {
+        "model__alpha": 0.05,
+        "model__l1_ratio": 0.5
+    },
+    "HuberRegressor": {
+        "model__alpha": 5,
+        "model__epsilon": 2.0
+    }
+}

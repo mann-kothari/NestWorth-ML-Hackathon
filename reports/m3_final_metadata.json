@@ -1,0 +1,20 @@
+{
+    "model_name": "Ridge_V2",
+    "alpha": 100.0,
+    "training_rows": 4000,
+    "test_rows": 1500,
+    "original_features": 15,
+    "feature_version": "V2",
+    "cv_folds": 5,
+    "mean_fold_r2": 0.8720480463812489,
+    "fold_r2_std": 0.012942226622989703,
+    "oof_metrics": {
+        "r2": 0.8721067928393829,
+        "rmse": 14.732121519395362,
+        "mae": 10.306327938256675,
+        "mape": 10.916366215246494
+    },
+    "validation_type": "development_cv_after_model_selection",
+    "model_path": "artifacts\\m3_ridge_v2.joblib",
+    "prediction_path": "submissions\\m3_regression_predictions.csv"
+}
