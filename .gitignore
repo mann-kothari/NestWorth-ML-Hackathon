@@ -18,5 +18,33 @@ __pycache__/
 # Streamlit secrets
 .streamlit/secrets.toml
 
-# Temporary files
-*.log
+# ==============================
+# OS Files
+# ==============================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==============================
+# Build & Distribution
+# ==============================
+build/
+dist/
+*.egg-info/
+wheels/
+
+# ==============================
+# Experiment Tracking
+# ==============================
+mlruns/
+wandb/
+tensorboard/
+lightning_logs/
+
+# ==============================
+# Generated Submission Files
+# ==============================
+submissions/*
+!submissions/.gitkeep
+
+.venv-dl/
