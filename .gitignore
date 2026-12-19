@@ -1,125 +1,22 @@
-
-# ==============================
-# Python
-# ==============================
-__pycache__/
-*.py[cod]
-*$py.class
-*.so
-.Python
-
-# ==============================
-# Virtual Environments
-# ==============================
-venv/
-env/
+# Python environments
 .venv/
-ENV/
+venv/
 
-# ==============================
-# Jupyter Notebook
-# ==============================
+# Python cache
+__pycache__/
+*.pyc
+
+# Jupyter
 .ipynb_checkpoints/
-*/.ipynb_checkpoints/
 
-# ==============================
-# IDE & Editors
-# ==============================
+# IDE
 .vscode/
-.idea/
-*.sublime-workspace
-*.swp
-*.swo
 
-# ==============================
-# Data Files
-# ==============================
-data/raw/*
-data/processed/*
-!data/raw/.gitkeep
-!data/processed/.gitkeep
-
-*.csv
-*.xlsx
-*.xls
-*.parquet
-*.feather
-
-# ==============================
-# Model Artifacts
-# ==============================
-artifacts/*
-!artifacts/.gitkeep
-
-*.pkl
-*.pickle
-*.joblib
-*.h5
-*.keras
-*.pt
-*.pth
-*.onnx
-
-# ==============================
-# Logs & Temporary Files
-# ==============================
-logs/
-*.log
-tmp/
-temp/
-*.tmp
-*.bak
-
-# ==============================
-# Python Testing & Coverage
-# ==============================
-.pytest_cache/
-.coverage
-htmlcov/
-.tox/
-.nox/
-
-# ==============================
-# Environment Variables & Secrets
-# ==============================
+# Environment variables
 .env
-.env.*
-!.env.example
-secrets.json
-credentials.json
-*.pem
-*.key
 
-# ==============================
-# Streamlit
-# ==============================
+# Streamlit secrets
 .streamlit/secrets.toml
 
-# ==============================
-# OS Files
-# ==============================
-.DS_Store
-Thumbs.db
-desktop.ini
-
-# ==============================
-# Build & Distribution
-# ==============================
-build/
-dist/
-*.egg-info/
-wheels/
-
-# ==============================
-# Experiment Tracking
-# ==============================
-mlruns/
-wandb/
-tensorboard/
-lightning_logs/
-
-# ==============================
-# Generated Submission Files
-# ==============================
-submissions/*
-!submissions/.gitkeep
+# Temporary files
+*.log
