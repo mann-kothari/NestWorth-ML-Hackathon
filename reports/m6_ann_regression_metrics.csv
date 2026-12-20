@@ -1,0 +1,2 @@
+r2,rmse,mae,mape,task,model,epochs_trained,best_validation_loss,training_rows,early_stopping_rows,test_rows
+0.8293986916542053,16.71055307967141,11.424812316894531,12.500643730163574,regression,ANN_Regularized,96,0.19239281117916107,2720,480,800

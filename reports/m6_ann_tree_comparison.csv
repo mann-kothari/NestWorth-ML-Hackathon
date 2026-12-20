@@ -1,0 +1,24 @@
+task,model,metric,score,evaluation
+regression,ANN_Regularized,R2,0.8293986916542053,M6 holdout
+classification,ANN_Regularized,ROC-AUC,0.699303016096265,M6 holdout
+regression,M3_Ridge_V2,R2,0.8720480463812483,Previous 5-fold CV
+regression,M4_Random Forest,R2,0.8133110779087197,Previous 5-fold CV
+regression,M4_Extra Trees,R2,0.8131694034801704,Previous 5-fold CV
+regression,M4_Bagging,R2,0.8081958510369299,Previous 5-fold CV
+regression,M3_Ridge,R2,0.7698337453020484,Previous 5-fold CV
+regression,M3_LinearRegression,R2,0.7698287078525666,Previous 5-fold CV
+regression,M3_BayesianRidge,R2,0.7698241203481746,Previous 5-fold CV
+regression,M3_Lasso,R2,0.6819900838910012,Previous 5-fold CV
+regression,M4_Decision Tree,R2,0.6539237298640903,Previous 5-fold CV
+regression,M3_ElasticNet,R2,0.5519831242297294,Previous 5-fold CV
+regression,M3_HuberRegressor,R2,0.4851395861604873,Previous 5-fold CV
+classification,GradientBoosting,ROC-AUC,0.7418252256195057,Previous 5-fold CV
+classification,HistGradientBoosting,ROC-AUC,0.7413539206737205,Previous 5-fold CV
+classification,ANN_Regularized,ROC-AUC,0.7285530338637803,Previous 5-fold CV
+classification,RandomForest,ROC-AUC,0.7260987220171109,Previous 5-fold CV
+classification,ANN_Deep,ROC-AUC,0.7209054571580841,Previous 5-fold CV
+classification,ExtraTrees,ROC-AUC,0.7154821191308127,Previous 5-fold CV
+classification,Bagging,ROC-AUC,0.7147205612902222,Previous 5-fold CV
+classification,LogisticRegression,ROC-AUC,0.7111589512000257,Previous 5-fold CV
+classification,ANN_Baseline,ROC-AUC,0.7055450318953425,Previous 5-fold CV
+classification,DecisionTree,ROC-AUC,0.6221516565715487,Previous 5-fold CV

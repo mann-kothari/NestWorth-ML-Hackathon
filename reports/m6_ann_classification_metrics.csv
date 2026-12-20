@@ -1,0 +1,2 @@
+roc_auc,accuracy,precision,recall,f1,task,model,epochs_trained,best_validation_loss,training_rows,early_stopping_rows,test_rows
+0.699303016096265,0.6525,0.6576819407008087,0.6177215189873417,0.6370757180156658,classification,ANN_Regularized,32,0.6738265156745911,2720,480,800
