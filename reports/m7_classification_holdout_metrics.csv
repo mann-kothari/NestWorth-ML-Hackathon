@@ -1,0 +1,2 @@
+task,model,threshold,roc_auc,accuracy,validation_f1,validation_precision,validation_recall,validation_accuracy,precision,recall,f1,test_rows
+classification,XGBoost,0.38000000000000017,0.751273636505704,0.6725,0.7184035476718403,0.6377952755905512,0.8223350253807107,0.6825,0.6266666666666667,0.8329113924050633,0.7152173913043478,800
