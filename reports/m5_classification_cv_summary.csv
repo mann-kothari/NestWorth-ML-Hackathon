@@ -1,0 +1,3 @@
+task,model,cv_score_mean,cv_score_std,best_params
+classification,AdaBoost,0.7327643631717434,0.018822735853046214,"{'model__estimator__max_depth': 2, 'model__learning_rate': 0.1, 'model__n_estimators': 150}"
+classification,XGBoost,0.7557976250313454,0.019850843897095155,"{'model__learning_rate': 0.07, 'model__max_depth': 2, 'model__n_estimators': 350}"

@@ -1,0 +1,11 @@
+task,model,fold,score
+regression,AdaBoost,1,0.6367694199839761
+regression,AdaBoost,2,0.6383778018872
+regression,AdaBoost,3,0.5891721719607994
+regression,AdaBoost,4,0.6517135988044988
+regression,AdaBoost,5,0.6660614255748454
+regression,XGBoost,1,0.8862715363502502
+regression,XGBoost,2,0.8723292350769043
+regression,XGBoost,3,0.8713449239730835
+regression,XGBoost,4,0.8787403702735901
+regression,XGBoost,5,0.8878278732299805

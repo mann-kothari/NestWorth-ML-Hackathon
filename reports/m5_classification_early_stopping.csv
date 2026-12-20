@@ -1,0 +1,2 @@
+roc_auc,accuracy,precision,recall,f1,task,model,best_iteration,validation_rows
+0.7377465228942023,0.66625,0.6632653061224489,0.6582278481012658,0.6607369758576874,classification,XGBoost_EarlyStopping,192,800

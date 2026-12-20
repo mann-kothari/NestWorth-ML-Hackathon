@@ -1,0 +1,11 @@
+task,model,fold,score
+classification,AdaBoost,1,0.7337396468198156
+classification,AdaBoost,2,0.7325050789185811
+classification,AdaBoost,3,0.7037693389592123
+classification,AdaBoost,4,0.7306266604156899
+classification,AdaBoost,5,0.7631810907454177
+classification,XGBoost,1,0.7431411157993436
+classification,XGBoost,2,0.7728895139865604
+classification,XGBoost,3,0.7299515549304578
+classification,XGBoost,4,0.7488857634005313
+classification,XGBoost,5,0.7841201770398339

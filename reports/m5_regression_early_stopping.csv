@@ -1,0 +1,2 @@
+r2,rmse,mae,mape,task,model,best_iteration,validation_rows
+0.8785538077354431,14.099104919160094,9.919830322265625,10.192515701055527,regression,XGBoost_EarlyStopping,227,800
