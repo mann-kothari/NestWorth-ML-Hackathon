@@ -53,3 +53,11 @@ submissions/*
 data/raw/nestworth_test.csv
 data/raw/nestworth_sample_submission.csv
 !submissions/nestworth_final_submission.csv
+# Legacy model artifacts (M7 final models are retained)
+artifacts/regression_model.joblib
+artifacts/classification_model.joblib
+artifacts/m4_*.joblib
+
+# Temporary local files
+Get-Content
+project_tree.txt
