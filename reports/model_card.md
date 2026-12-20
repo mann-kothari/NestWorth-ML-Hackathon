@@ -1,137 +1,150 @@
-# NestWorth — Model Card
+
+# NestWorth – Model Card
 
 ## 1. Project Overview
 
-- **Project Name:** NestWorth
-- **Domain:** Real Estate Analytics
-- **Objective:** Pune Housing Price and Quick-Sale Prediction
-- **Prediction Tasks:** Regression and Binary Classification
+NestWorth is a machine learning-based real estate prediction system designed to:
+- Estimate residential property market prices.
+- Estimate the probability that a property will sell within 30 days.
 
-## 2. Problem Statement
+The system provides predictions through a Streamlit application using the final models selected during Milestone 7 (M7).
 
-NestWorth predicts:
-1. Residential property selling price in lakh (`price_lakh`).
-2. Probability of a property being sold within 30 days (`sold_30d`).
+## 2. Final Selected Models
 
-## 3. Dataset
+| Prediction Task | Selected Model | Selection Basis |
+|---|---|---|
+| Property Price Prediction | XGBoost Regressor | Strong regression performance |
+| 30-Day Sale Prediction | XGBoost Classifier | Strong classification performance |
 
-| Attribute | Value |
-|---|---|
-| Training records | 4,000 |
-| Test records | 1,500 |
-| Original input features | 15 |
-| Regression target | price_lakh |
-| Classification target | sold_30d |
-| Random state | 42 |
-| Cross-validation | 5-fold |
+Both final models use their saved preprocessing pipelines.
 
-The identifier and both target columns are excluded from model inputs.
+## 3. Dataset and Features
 
-## 4. Regression Model
+- Training dataset: 4,000 records
+- Test dataset: 1,500 records
+- Input features: 15
+- Cross-validation: 5-fold
+- Random state: 42
 
-| Attribute | Details |
-|---|---|
-| Model | Ridge Regression V2 |
-| Algorithm | Ridge Regression |
-| Alpha | 100.0 |
-| Feature Engineering | M3 V2 |
-| Mean CV R² | 0.872048 |
-| Overall OOF R² | 0.872107 |
-| Mean CV RMSE | 14.692223 lakh |
-| MAE | 10.306328 lakh |
-| MAPE | 10.916366% |
+The input features include:
+- Property area, BHK and bathrooms
+- Floor and total floors
+- Property age and parking availability
+- Distance to metro
+- School rating and amenities score
+- Listing month
+- Locality, furnishing, facing and builder grade
 
-## 5. Classification Model
+## 4. Regression Model Performance
 
-| Attribute | Details |
-|---|---|
-| Model | Gradient Boosting Classifier |
-| Algorithm | Gradient Boosting |
-| Number of estimators | 150 |
-| Learning rate | 0.05 |
-| Maximum depth | 3 |
-| Mean CV ROC-AUC | 0.741825 |
-| Accuracy | 0.674500 |
-| Precision | 0.666434 |
-| Recall | 0.681372 |
-| F1-score | 0.673711 |
+**Selected model: XGBoost Regressor**
 
-## 6. Preprocessing
+Final holdout test performance:
 
-**Numerical features**
-- Median imputation.
-- Standard scaling for linear and ANN models.
-- No scaling for tree-based models.
+| Metric | Result |
+|---|---:|
+| R² Score | 0.8791 |
+| RMSE | 14.0662 |
+| MAE | 9.9135 |
+| MAPE | 10.1757% |
 
-**Categorical features**
-- Most-frequent-value imputation.
-- One-hot encoding.
-- Unknown-category handling.
+The model explains approximately 87.91% of the variance in the test-set target.
 
-**Leakage prevention**
-- Identifier and target columns excluded from predictors.
-- Preprocessing fitted inside cross-validation pipelines.
-- Five-fold KFold for regression.
-- Five-fold StratifiedKFold for classification.
+M5 cross-validation reference:
+- Mean R²: 0.8793
+- Standard deviation: 0.0068
 
-## 7. Feature Engineering
+## 5. Classification Model Performance
 
-The regression pipeline uses M3 V2 feature engineering, including:
+**Selected model: XGBoost Classifier**
 
-- Logarithmic and squared area.
-- Area per BHK and bathroom.
-- Relative floor position.
-- Property-age transformations.
-- Metro accessibility.
-- Area and locality interactions.
-- Area and builder-grade interactions.
-- Area and property-configuration interactions.
-- Cyclical listing-month features.
+Final holdout test performance:
 
-## 8. Intended Use
+| Metric | Result |
+|---|---:|
+| ROC-AUC | 0.7513 |
+| Accuracy | 0.6725 |
+| Precision | 0.6267 |
+| Recall | 0.8329 |
+| F1 Score | 0.7152 |
 
-The models are intended to provide:
-- Indicative property price estimates.
-- Estimated probability of sale within 30 days.
-- Decision-support information for property listing and evaluation.
+The classification threshold was selected using the validation dataset rather than the final test dataset.
 
-Predictions should be treated as estimates, not guaranteed market outcomes.
+- Selected threshold: 0.38
+- Validation F1: 0.7184
+- Validation precision: 0.6378
+- Validation recall: 0.8223
+- Validation accuracy: 0.6825
 
-## 9. Limitations and Risks
+The final test metrics were calculated using this selected threshold.
 
-- Reported performance is based on development cross-validation and OOF estimates.
-- Independent hidden test-set accuracy has not been established.
-- Model selection on repeated validation folds may introduce optimism.
-- Unusual properties may have larger prediction errors.
-- Classification probabilities may require calibration.
-- Model outputs should not replace professional property valuation or market assessment.
+M5 cross-validation reference:
+- Mean ROC-AUC: 0.7558
+- Standard deviation: 0.0199
+
+## 6. Model Usage
+
+The Streamlit application accepts one property input containing all 15 features.
+
+It produces:
+1. Estimated market price.
+2. Estimated probability of sale within 30 days.
+3. Classification based on the saved threshold of 0.38.
+4. A property summary.
+
+The application loads the saved M7 model artifacts:
+- `artifacts/m7_final_regression_model.joblib`
+- `artifacts/m7_final_classification_model.joblib`
+
+The saved preprocessing objects are applied before model inference.
+
+## 7. Intended Use
+
+NestWorth is intended for:
+- Exploratory residential property valuation.
+- Supporting property listing decisions.
+- Understanding estimated sale likelihood.
+- Demonstrating an end-to-end machine learning prediction workflow.
+
+Predictions should be treated as decision-support estimates, not guaranteed outcomes or professional property valuations.
+
+## 8. Limitations
+
+- Model performance depends on the quality and representativeness of the training data.
+- Market prices and buyer demand can change over time.
+- Unobserved factors such as property condition, legal status, negotiation and local market conditions may affect actual outcomes.
+- Predictions may be less reliable for locations or property types poorly represented in the training data.
+- Classification probabilities should not automatically be interpreted as perfectly calibrated real-world probabilities.
+- The 30-day sale prediction does not guarantee that a property will sell within that period.
+- Model performance on future data may differ from the reported holdout results.
+
+## 9. Fairness and Responsible Use
+
+Potential fairness concerns include:
+- Locality and location-related features may indirectly reflect socioeconomic differences.
+- Predictions may be less reliable for underrepresented localities or property categories.
+- Historical market data may contain existing pricing or representation biases.
+
+Recommended safeguards:
+- Evaluate model errors across localities and property categories.
+- Monitor prediction quality as new market data becomes available.
+- Avoid using predictions as the sole basis for lending, housing access or other high-impact decisions.
+- Communicate uncertainty and limitations to users.
+- Review data quality and representation before future retraining.
+
+**Fairness audit status:** A comprehensive subgroup fairness audit has not yet been established. The concerns above are identified risks, not claims that fairness has been demonstrated.
 
 ## 10. Deployment Status
 
-- Final regression and classification prediction pipelines: implemented in the submission-generation script.
-- Final submission: `submissions/nestworth_final_submission.csv`.
-- Submission records: 1,500.
-- Submission integrity checks: passed.
-- Streamlit interface: prototype; final model integration is pending.
+- Final M7 regression model saved.
+- Final M7 classification model saved.
+- Model loader updated to use M7 artifacts.
+- Prediction module integrated with both models.
+- Streamlit application successfully tested.
+- Both predictions displayed from a single property input.
 
-## 11. Reproducibility
+## 11. Conclusion
 
-Final prediction generation:
+The final NestWorth system integrates the selected M7 XGBoost regression and classification models into a working Streamlit prediction application.
 
-```bash
-python -m src.evaluation.generate_submission
-```
-
-The project uses random state 42 and the documented five-fold validation workflows.
-
-## 12. Model Monitoring and Future Improvements
-
-- Integrate the trained models into Streamlit.
-- Monitor prediction errors as new property data becomes available.
-- Evaluate classification probability calibration.
-- Conduct independent model validation.
-- Reassess model performance when market conditions change.
-
----
-
-**NestWorth — Pune Housing Price and Quick-Sale Prediction**
+The models provide property price estimates and 30-day sale likelihood estimates, supported by holdout evaluation and documented limitations.
